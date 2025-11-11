@@ -1,0 +1,628 @@
+* {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* ====== HEADER ====== */
+header {
+  width: 100%;
+  padding: 20px 80px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 105, 148, 0.75);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  transition: 0.5s ease;
+}
+
+/* ====== خلفية الموج ====== */
+header::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 120%, #00b4d8 20%, transparent 70%),
+              radial-gradient(circle at 50% 120%, #0077b6 30%, transparent 80%);
+  opacity: 0.25;
+  animation: waveMotion 6s linear infinite;
+  z-index: 0;
+}
+
+@keyframes waveMotion {
+  from { transform: translateX(0) translateY(0) rotate(0deg); }
+  to { transform: translateX(-50%) translateY(-10%) rotate(-3deg); }
+}
+
+/* ====== وميض مائي ====== */
+@keyframes waterShine {
+  0%, 100% { text-shadow: 0 0 5px #00eaff, 0 0 10px #00eaff; }
+  50% { text-shadow: 0 0 20px #00eaff, 0 0 40px #00b4d8; }
+}
+
+/* ====== LOGO ====== */
+.logo a {
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+  animation: waterShine 3s infinite ease-in-out;
+}
+
+.logo a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: #00eaff;
+  transition: 0.4s ease;
+}
+
+.logo a:hover::after {
+  width: 100%;
+}
+
+/* ====== LINKS ====== */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  z-index: 2;
+}
+
+.nav-links li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+  position: relative;
+  transition: 0.3s ease;
+  animation: waterShine 4s infinite ease-in-out;
+}
+
+.nav-links li a::before {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: #00eaff;
+  transition: 0.4s ease;
+}
+
+.nav-links li a:hover {
+  color: #00eaff;
+}
+
+.nav-links li a:hover::before {
+  width: 100%;
+}
+
+/* ====== عند التمرير ====== */
+@keyframes waterFlow {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+
+header.scrolled {
+  background: linear-gradient(135deg, #0077b6, #00b4d8);
+  background-size: 200% 200%;
+  animation: waterFlow 3s linear infinite;
+}
+
+/* ====== الموبايل ====== */
+@media (max-width: 768px) {
+  header {
+    padding: 15px 30px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .logo a {
+    font-size: 1.5rem;
+  }
+}
+
+.about {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #001f3f, #003f5c);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 20px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* خلفية فقاعات مائية */
+.about::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle 5px at 10% 90%, rgba(255,255,255,0.3) 50%, transparent 60%),
+              radial-gradient(circle 4px at 70% 95%, rgba(255,255,255,0.2) 50%, transparent 60%),
+              radial-gradient(circle 3px at 30% 100%, rgba(255,255,255,0.4) 50%, transparent 60%),
+              radial-gradient(circle 5px at 90% 98%, rgba(255,255,255,0.25) 50%, transparent 60%);
+  animation: bubblesUp 8s linear infinite;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+@keyframes bubblesUp {
+  0% { background-position: 0 100%; opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { background-position: 0 0; opacity: 0.6; }
+}
+
+/* ====== النص ====== */
+.about h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  z-index: 2;
+  animation: fadeUp 1.2s ease forwards;
+  opacity: 0;
+}
+
+.about h1 span {
+  color: #00eaff;
+  text-shadow: 0 0 10px #00eaff, 0 0 20px #00b4d8;
+  animation: waterShine 3s infinite ease-in-out;
+}
+
+/* تأثير وميض الاسم */
+@keyframes waterShine {
+  0%, 100% { text-shadow: 0 0 10px #00eaff, 0 0 20px #00b4d8; }
+  50% { text-shadow: 0 0 25px #00eaff, 0 0 40px #00b4d8; }
+}
+
+.about h2 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin: 5px 0;
+  color: #00eaff;
+  display: inline-block;
+  z-index: 2;
+  animation: fadeUp 1.4s ease forwards;
+  opacity: 0;
+}
+
+/* الفقرة */
+.about p {
+  max-width: 700px;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-top: 25px;
+  color: #cce7f3;
+  z-index: 2;
+  animation: fadeUp 1.8s ease forwards;
+  opacity: 0;
+}
+
+/* تأثير الظهور */
+@keyframes fadeUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* تجاوب الموبايل */
+@media (max-width: 768px) {
+  .about h1 {
+    font-size: 1.8rem;
+  }
+
+  .about h2 {
+    font-size: 1.3rem;
+  }
+
+  .about p {
+    font-size: 1rem;
+  }
+}
+
+.services {
+  width: 100%;
+  min-height: 80vh;
+  background: linear-gradient(135deg, #002b4f, #004080);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* خلفية فقاعات ناعمة */
+.services::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle 4px at 10% 90%, rgba(255,255,255,0.25) 50%, transparent 60%),
+              radial-gradient(circle 3px at 70% 95%, rgba(255,255,255,0.2) 50%, transparent 60%),
+              radial-gradient(circle 2px at 30% 100%, rgba(255,255,255,0.3) 50%, transparent 60%);
+  animation: bubblesUp 10s linear infinite;
+  opacity: 0.4;
+  z-index: 0;
+}
+
+/* ====== العنوان ====== */
+.services h2 {
+  font-size: 2.2rem;
+  color: #00eaff;
+  margin-bottom: 40px;
+  z-index: 2;
+  text-shadow: 0 0 10px #00eaff, 0 0 20px #00b4d8;
+  animation: fadeUp 1.2s ease forwards;
+  opacity: 0;
+}
+
+/* ====== القائمة ====== */
+.services ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 2;
+}
+
+.services ul li {
+  font-size: 1.3rem;
+  color: #cce7f3;
+  background: rgba(0, 180, 255, 0.1);
+  padding: 15px 25px;
+  border-radius: 12px;
+  width: 250px;
+  text-align: center;
+  transition: 0.4s ease;
+  cursor: default;
+  animation: fadeUp 1.6s ease forwards;
+  opacity: 0;
+}
+
+/* تأثير Hover */
+.services ul li:hover {
+  background: rgba(0, 180, 255, 0.3);
+  color: #00eaff;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 180, 255, 0.3);
+}
+
+/* أنيميشن الظهور */
+@keyframes fadeUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* الفقاعات */
+@keyframes bubblesUp {
+  0% { background-position: 0 100%; opacity: 0.5; }
+  50% { opacity: 0.8; }
+  100% { background-position: 0 0; opacity: 0.5; }
+}
+
+/* تجاوب الموبايل */
+@media (max-width: 768px) {
+  .services h2 {
+    font-size: 1.8rem;
+  }
+
+  .services ul li {
+    width: 200px;
+    font-size: 1.1rem;
+  }
+}
+
+/* ====== Progress Section ====== */
+.progress {
+  width: 90%;
+  max-width: 700px;
+  margin: 80px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* ====== Base Progress Style ====== */
+progress {
+  width: 100%;
+  height: 30px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 10px rgba(0,180,255,0.3);
+}
+
+/* ====== النص داخل البروجريس ====== */
+progress::before {
+  content: attr(data-label);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-shadow: 0 0 8px #00eaff;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ====== شريط الخلفية ====== */
+progress::-webkit-progress-bar {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ====== شريط التقدم ====== */
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #00eaff, #0077b6);
+  border-radius: 20px;
+  transition: width 1s ease;
+}
+
+/* Firefox */
+progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #00eaff, #0077b6);
+  border-radius: 20px;
+}
+
+/* ====== Hover Effect ====== */
+progress:hover::-webkit-progress-value {
+  box-shadow: 0 0 20px #00eaff;
+  filter: brightness(1.2);
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+  progress {
+    height: 22px;
+  }
+  progress::before {
+    font-size: 0.8rem;
+  }
+}
+/* ====== Contact Section ====== */
+.contact {
+  width: 100%;
+  min-height: 80vh;
+  background: linear-gradient(135deg, #001f3f, #003f5c);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle 4px at 10% 90%, rgba(255,255,255,0.25) 50%, transparent 60%),
+              radial-gradient(circle 3px at 70% 95%, rgba(255,255,255,0.2) 50%, transparent 60%);
+  animation: bubblesUp 10s linear infinite;
+  opacity: 0.4;
+  z-index: 0;
+}
+
+/* Contact Title */
+.contact h2 {
+  font-size: 2rem;
+  color: #00eaff;
+  margin-bottom: 40px;
+  z-index: 2;
+  text-shadow: 0 0 10px #00eaff, 0 0 20px #00b4d8;
+  animation: fadeUp 1.2s ease forwards;
+  opacity: 0;
+}
+
+/* Form Styling */
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 500px;
+  z-index: 2;
+}
+
+.contact input[type="text"],
+.contact input[type="email"],
+.contact textarea {
+  padding: 15px 20px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+  background: rgba(0, 180, 255, 0.1);
+  box-shadow: 0 0 10px #00eaff;
+}
+
+.contact textarea {
+  resize: none;
+  min-height: 120px;
+}
+
+.contact input[type="submit"] {
+  background: linear-gradient(90deg, #00eaff, #0077b6);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.4s ease;
+}
+
+.contact input[type="submit"]:hover {
+  background: linear-gradient(90deg, #0077b6, #00eaff);
+  box-shadow: 0 10px 20px rgba(0, 180, 255, 0.3);
+}
+
+/* ====== Common Animations ====== */
+@keyframes fadeUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bubblesUp {
+  0% { background-position: 0 100%; opacity: 0.5; }
+  50% { opacity: 0.8; }
+  100% { background-position: 0 0; opacity: 0.5; }
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+  .contact h2 {
+    font-size: 1.7rem;
+  }
+
+  .contact input, .contact textarea {
+    font-size: 0.95rem;
+    padding: 12px 15px;
+  }
+
+  .progress {
+    width: 95%;
+  }
+
+  progress {
+    height: 20px;
+  }
+}
+
+/* ====== Footer ====== */
+.footer {
+  position: relative;
+  background: linear-gradient(135deg, #001f3f, #003f5c);
+  color: #fff;
+  text-align: center;
+  padding: 60px 20px 40px;
+  overflow: hidden;
+}
+
+/* موجات متحركة */
+.footer .waves {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100px;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 234, 255, 0.5) 25%, transparent 26%) repeat-x;
+  background-size: 80px 100px;
+  animation: waveMove 8s linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes waveMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-80px); }
+}
+
+/* محتوى الفوتر */
+.footer-content {
+  position: relative;
+  z-index: 2;
+}
+
+.footer-content h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.footer-content span {
+  color: #00eaff;
+  text-shadow: 0 0 10px #00eaff;
+}
+
+.footer-content p {
+  font-size: 0.95rem;
+  color: #ccc;
+  margin-bottom: 25px;
+}
+
+/* أيقونات التواصل */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social-icons a {
+  color: #00eaff;
+  font-size: 1.3rem;
+  transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #fff;
+  transform: translateY(-5px);
+  text-shadow: 0 0 10px #00eaff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-content h2 {
+    font-size: 1.6rem;
+  }
+
+  .social-icons a {
+    font-size: 1.1rem;
+  }
+}
+
